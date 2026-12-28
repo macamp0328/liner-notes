@@ -4,13 +4,8 @@ packages:
 allowBuilds:
   esbuild: true
 
-onlyBuiltDependencies:
-  - esbuild
-
-# Mirror of `pnpm.overrides` in package.json — keep the two lists identical.
-# pnpm 9 (this repo's installer) reads only package.json; pnpm 11+ reads only this file.
-# Dependabot runs the newest pnpm, so without this copy it strips the overrides from
-# pnpm-lock.yaml and every npm PR it opens fails CI's `--frozen-lockfile` install.
+# Version floors for patched transitives. pnpm 11+ reads settings only from this file;
+# a `pnpm` field in package.json is ignored.
 overrides:
   uuid: ^11.1.1
   esbuild: ^0.28.1

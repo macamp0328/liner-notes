@@ -43,7 +43,7 @@ Always tie the finding back to **our** usage (Phase 2 grep). "Breaking in genera
 
 These come from hard-won memory — get them wrong and the pre-push hook or CI rejects the fix:
 
-- **Lockfile changes need pnpm 9.15.9.** Use `corepack pnpm@9.15.9 install`. Global pnpm 10/11 strips `libc` fields (noisy diff) and pnpm 11 ignores `pnpm.overrides`. CI uses pnpm 9 + frozen-lockfile.
+- **Lockfile changes need the pinned pnpm 12.** Use `mise exec -- pnpm install`; a bare `pnpm` may be an older global one, which `engines.pnpm` refuses. Overrides live only in `pnpm-workspace.yaml`. CI installs with `--frozen-lockfile`. The first re-resolve by pnpm 12 also re-keys peer suffixes, restores `libc` fields and dedupes, so expect some one-time lockfile noise and check that no unrelated version moved.
 - **Fresh worktree has no `node_modules`.** Run `pnpm install` before any commit/push or the pre-push hook (lint/typecheck/test) fails.
 - **Untrusted `.mise.toml` in a worktree clobbers PATH** in subshells (`curl`/`jq`/`gh` vanish). Use absolute binary paths, or run git/gh from the primary checkout.
 - **Run `pnpm verify` before pushing** — it mirrors the offline CI half (prettier→markdownlint→lint→typecheck→unit coverage→scripts:test). The coverage gate is enforced pre-push exactly as in CI.

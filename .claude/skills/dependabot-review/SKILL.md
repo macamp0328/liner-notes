@@ -26,7 +26,7 @@ Optional argument: a single PR number to scope the run to just that PR. **Defaul
 
 ## Read first
 
-- **[REFERENCE.md](REFERENCE.md)** — the risk decision matrix, per-ecosystem research playbook, repo-specific command gotchas (pnpm 9.15.9, worktrees, `pnpm verify`), and the issue/comment templates. Read it before Phase 2.
+- **[REFERENCE.md](REFERENCE.md)** — the risk decision matrix, per-ecosystem research playbook, repo-specific command gotchas (pinned pnpm 12, worktrees, `pnpm verify`), and the issue/comment templates. Read it before Phase 2.
 
 ## Guardrails
 
@@ -76,7 +76,7 @@ gh pr merge <n> --squash --delete-branch
 
 ### 4b. Surgical fix / regression test, then merge
 
-The repo command gotchas in REFERENCE.md are **load-bearing** here (pnpm 9.15.9 for lockfile, `pnpm install` in a fresh worktree, absolute binary paths, `pnpm verify` before push).
+The repo command gotchas in REFERENCE.md are **load-bearing** here (pinned pnpm 12 for lockfile, `pnpm install` in a fresh worktree, absolute binary paths, `pnpm verify` before push).
 
 ```bash
 gh pr checkout <n>                          # onto the dependabot/... branch
