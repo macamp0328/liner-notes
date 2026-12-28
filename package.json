@@ -5,7 +5,7 @@
   "type": "module",
   "engines": {
     "node": ">=22.0.0",
-    "pnpm": ">=9.0.0"
+    "pnpm": ">=12.0.0"
   },
   "scripts": {
     "build": "pnpm -r build",
@@ -55,16 +55,6 @@
   },
   "lint-staged": {
     "**/*": "prettier --write --ignore-unknown"
-  },
-  "pnpm": {
-    "overrides": {
-      "uuid": "^11.1.1",
-      "esbuild": "^0.28.1",
-      "form-data": "^4.0.6",
-      "js-yaml@^4.0.0": ">=4.3.2 <5",
-      "minimatch@^9.0.0": "^11.0.8",
-      "katex": ">=0.18.2 <0.20"
-    }
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^0.137.0",
